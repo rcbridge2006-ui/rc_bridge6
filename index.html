@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="RC Bridge — we buy products in Dubai and ship them to you in Cairo. Send a product link, get a price, receive your order. خدمة شراء وشحن المنتجات من دبي إلى مصر.">
+<meta property="og:title" content="RC Bridge — Dubai to Cairo Shopping & Delivery">
+<meta property="og:description" content="Send a product link, get a price, we buy and ship it to Cairo.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌉</text></svg>">
+<title>RC BRIDGE — Dubai to Cairo Shipping</title>
+
+<style>
+  :root{
+    --sand: #f2e9dc;
+    --sand-light: #faf6ee;
+    --ink: #1f2421;
+    --ink-soft: #4a5048;
+    --teal: #0d5c5c;
+    --teal-deep: #093e3e;
+    --gold: #c08a35;
+    --wa-green: #25d366;
+    --wa-green-deep: #128c4a;
+    --line: #e3d8c4;
+    --radius: 14px;
+    --max: 880px;
+    font-size: 16px;
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--sand-light);
+    line-height: 1.6;
+  }
+
+  [dir="rtl"] body, body.rtl{
+    font-family: "Segoe UI", Tahoma, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  .lang-toggle{
+    position: fixed;
+    top: 16px;
+    inset-inline-end: 16px;
+    z-index: 50;
+    display:flex;
+    gap:4px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius: 999px;
+    padding:4px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+  }
+  .lang-toggle button{
+    border:none;
+    background:transparent;
+    padding:6px 14px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    color: var(--ink-soft);
+  }
+  .lang-toggle button.active{
+    background: var(--teal);
+    color:#fff;
+  }
+
+  header{
+    padding: 80px 20px 56px;
+    text-align:center;
+    background:
+      radial-gradient(circle at 18% 20%, rgba(13,92,92,0.08), transparent 45%),
+      radial-gradient(circle at 82% 0%, rgba(192,138,53,0.10), transparent 40%),
+      var(--sand);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .route{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal-deep);
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+  .route span.dash{
+    width:36px;
+    height:1px;
+    background: var(--gold);
+    display:inline-block;
+  }
+
+  header h1{
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    margin: 0 0 12px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  header h1 .accent{ color: var(--teal); }
+
+  header p.tagline{
+    margin: 0 auto 6px;
+    max-width: 520px;
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+  }
+  header p.tagline.ar{ font-size: 1.05rem; }
+
+  .cta-row{
+    margin-top: 30px;
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap: wrap;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding: 14px 26px;
+    border-radius: 999px;
+    text-decoration:none;
+    font-weight:700;
+    font-size: 0.98rem;
+    border: 1px solid transparent;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{ transform: translateY(-2px); }
+
+  .btn-wa{
+    background: var(--wa-green);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(37,211,102,0.35);
+  }
+  .btn-wa:hover{ background: var(--wa-green-deep); }
+
+  .btn-ghost{
+    background: transparent;
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  main{
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 56px 20px 80px;
+  }
+
+  .section-label{
+    text-align:center;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  h2{
+    text-align:center;
+    font-size: 1.7rem;
+    margin: 0 0 36px;
+    color: var(--ink);
+  }
+
+  .steps{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 64px;
+  }
+  @media (max-width: 760px){
+    .steps{ grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 460px){
+    .steps{ grid-template-columns: 1fr; }
+  }
+
+  .step{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 18px;
+    position: relative;
+  }
+  .step .num{
+    width: 30px;
+    height: 30px;
+    border-radius:50%;
+    background: var(--teal);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+  .step h3{
+    margin: 0 0 6px;
+    font-size: 1rem;
+  }
+  .step p{
+    margin:0;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .step .ar{ direction: rtl; display:block; margin-top:4px; }
+
+  .trust{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 64px;
+  }
+  @media (max-width: 700px){
+    .trust{ grid-template-columns: 1fr; }
+  }
+  .trust-card{
+    background: var(--teal-deep);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 22px;
+    text-align:center;
+  }
+  .trust-card .big{
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .trust-card p{
+    margin:0;
+    font-size: 0.85rem;
+    opacity: 0.9;
+  }
+
+  .form-card{
+    background:#fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 36px;
+    box-shadow: 0 10px 40px rgba(31,36,33,0.05);
+  }
+  @media (max-width: 600px){
+    .form-card{ padding: 24px 18px; }
+  }
+
+  .field{
+    margin-bottom: 18px;
+  }
+  .field label{
+    display:block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+  .field .err{
+    color: #b3261e;
+    font-size: 0.78rem;
+    margin-top: 4px;
+    display:none;
+  }
+  .field.invalid .err{ display:block; }
+  .field.invalid input,
+  .field.invalid textarea{
+    border-color: #b3261e;
+  }
+
+  input, textarea{
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: var(--sand-light);
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  input:focus, textarea:focus{
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(13,92,92,0.12);
+    background: #fff;
+  }
+
+  textarea{ min-height: 90px; resize: vertical; }
+
+  button[type="submit"]{
+    width: 100%;
+    padding: 15px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: var(--wa-green);
+    color: #fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    transition: background .15s ease, transform .15s ease;
+  }
+  button[type="submit"]:hover{ background: var(--wa-green-deep); }
+  button[type="submit"]:active{ transform: scale(0.99); }
+  button[type="submit"]:disabled{ opacity:0.6; cursor:not-allowed; }
+
+  .status-msg{
+    text-align:center;
+    margin-top: 14px;
+    font-size: 0.9rem;
+    color: var(--teal-deep);
+    font-weight:600;
+    display:none;
+  }
+  .status-msg.show{ display:block; }
+
+  footer{
+    text-align:center;
+    padding: 30px 20px 50px;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+  }
+
+  .social-row{
+    display:flex;
+    justify-content:center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .social-row a{
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color: var(--teal-deep);
+    transition: background .15s ease, color .15s ease, transform .15s ease;
+  }
+  .social-row a:hover{
+    background: var(--teal);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  /* RTL adjustments */
+  body.rtl{ direction: rtl; }
+  body.rtl .field label{ text-align: right; }
+  body.rtl .step .num{ margin-inline-start:auto; }
+
+  /* hide language-specific blocks */
+  .ar-only{ display:none; }
+  body.rtl .en-only{ display:none; }
+  body.rtl .ar-only{ display:block; }
+  body.rtl .ar-only.inline{ display:inline; }
+
+  :focus-visible{
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .btn, button[type="submit"]{ transition:none; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="lang-toggle">
+  <button id="btnEn" class="active" type="button">EN</button>
+  <button id="btnAr" type="button">AR</button>
+</div>
+
+<header>
+  <div class="route">
+    <span>Dubai</span><span class="dash"></span><span>Cairo</span>
+  </div>
+  <h1>RC <span class="accent">BRIDGE</span></h1>
+  <p class="tagline en-only">We shop in Dubai. You receive in Cairo. Send a link, get a price, done.</p>
+  <p class="tagline ar-only" dir="rtl">نشتري من دبي... وتستلم في القاهرة. أرسل الرابط واحصل على السعر فورًا.</p>
+
+  <div class="cta-row">
+    <a class="btn btn-wa" href="https://wa.me/201040968417" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.81.48 3.5 1.32 4.96L2 22l5.27-1.38a9.9 9.9 0 0 0 4.77 1.21h.01c5.46 0 9.91-4.45 9.91-9.92C21.96 6.45 17.5 2 12.04 2zm5.78 14.07c-.24.68-1.4 1.3-1.93 1.38-.49.08-1.1.11-1.78-.11-.41-.13-.94-.31-1.62-.6-2.85-1.23-4.71-4.1-4.85-4.29-.14-.19-1.16-1.54-1.16-2.93s.73-2.08 1-2.36c.26-.29.57-.36.76-.36h.55c.18 0 .42-.03.65.5.24.57.81 1.97.88 2.11.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.13.57.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.71-.83.9-1.11.19-.29.38-.24.63-.14.26.1 1.62.76 1.9.9.27.14.46.21.52.33.07.12.07.69-.17 1.36z"/></svg>
+      <span class="en-only">Order on WhatsApp</span>
+      <span class="ar-only">اطلب عبر واتساب</span>
+    </a>
+    <a class="btn btn-ghost" href="#order">
+      <span class="en-only">Request a Product</span>
+      <span class="ar-only">اطلب منتج</span>
+    </a>
+  </div>
+</header>
+
+<main>
+
+  <section>
+    <p class="section-label en-only">The Process</p>
+    <p class="section-label ar-only">طريقة العمل</p>
+    <h2 class="en-only">How It Works</h2>
+    <h2 class="ar-only">كيف تتم الخدمة</h2>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3 class="en-only">Send the link</h3>
+        <h3 class="ar-only">أرسل الرابط</h3>
+        <p class="en-only">Share the product link from any Dubai store or website.</p>
+        <p class="ar-only" dir="rtl">أرسل لنا رابط المنتج من أي متجر في دبي.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3 class="en-only">Get your price</h3>
+        <h3 class="ar-only">احصل على السعر</h3>
+        <p class="en-only">We reply with the full cost — item, fees, and shipping.</p>
+        <p class="ar-only" dir="rtl">نرسل لك السعر الكامل شاملاً الشحن والرسوم.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3 class="en-only">We buy & ship</h3>
+        <h3 class="ar-only">الشراء والشحن</h3>
+        <p class="en-only">Once confirmed, we purchase the item and ship it to Cairo.</p>
+        <p class="ar-only" dir="rtl">بعد التأكيد، نشتري المنتج ونشحنه إلى القاهرة.</p>
+      </div>
+      <div class="step">
+        <div class="num">4</div>
+        <h3 class="en-only">You receive it</h3>
+        <h3 class="ar-only">استلام الطلب</h3>
+        <p class="en-only">Track your order until it lands safely in your hands.</p>
+        <p class="ar-only" dir="rtl">تستلم طلبك في القاهرة بأمان.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="trust">
+      <div class="trust-card">
+        <div class="big">20–30</div>
+        <p class="en-only">days average delivery time</p>
+        <p class="ar-only">يوم متوسط مدة التوصيل</p>
+      </div>
+      <div class="trust-card">
+        <div class="big">100%</div>
+        <p class="en-only">items purchased only after you confirm the price</p>
+        <p class="ar-only">لا شراء إلا بعد موافقتك على السعر</p>
+      </div>
+      <div class="trust-card">
+        <div class="big">24/7</div>
+        <p class="en-only">support over WhatsApp</p>
+        <p class="ar-only">دعم متواصل عبر واتساب</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="order">
+    <p class="section-label en-only">Get Started</p>
+    <p class="section-label ar-only">ابدأ الآن</p>
+    <h2 class="en-only">Request a Product</h2>
+    <h2 class="ar-only">اطلب منتجك</h2>
+
+    <div class="form-card">
+      <form id="orderForm" novalidate>
+
+        <div class="field" id="field-name">
+          <label for="name">
+            <span class="en-only">Name</span>
+            <span class="ar-only">الاسم</span>
+          </label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+          <div class="err">
+            <span class="en-only">Please enter your name.</span>
+            <span class="ar-only">من فضلك أدخل اسمك.</span>
+          </div>
+        </div>
+
+        <div class="field" id="field-phone">
+          <label for="phone">
+            <span class="en-only">Phone Number (WhatsApp)</span>
+            <span class="ar-only">رقم الهاتف (واتساب)</span>
+          </label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+20 1xx xxx xxxx" required>
+          <div class="err">
+            <span class="en-only">Please enter a valid phone number.</span>
+            <span class="ar-only">من فضلك أدخل رقم هاتف صحيح.</span>
+          </div>
+        </div>
+
+        <div class="field" id="field-product">
+          <label for="product">
+            <span class="en-only">Product Link or Description</span>
+            <span class="ar-only">رابط المنتج أو وصفه</span>
+          </label>
+          <input id="product" name="product" type="text" placeholder="https://... or describe the item" required>
+          <div class="err">
+            <span class="en-only">Please add a link or short description.</span>
+            <span class="ar-only">من فضلك أضف رابط المنتج أو وصفًا مختصرًا.</span>
+          </div>
+        </div>
+
+        <div class="field" id="field-details">
+          <label for="details">
+            <span class="en-only">Details (size, color, quantity)</span>
+            <span class="ar-only">تفاصيل (المقاس، اللون، الكمية)</span>
+          </label>
+          <textarea id="details" name="details"></textarea>
+        </div>
+
+        <button id="submitButton" type="submit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.81.48 3.5 1.32 4.96L2 22l5.27-1.38a9.9 9.9 0 0 0 4.77 1.21h.01c5.46 0 9.91-4.45 9.91-9.92C21.96 6.45 17.5 2 12.04 2zm5.78 14.07c-.24.68-1.4 1.3-1.93 1.38-.49.08-1.1.11-1.78-.11-.41-.13-.94-.31-1.62-.6-2.85-1.23-4.71-4.1-4.85-4.29-.14-.19-1.16-1.54-1.16-2.93s.73-2.08 1-2.36c.26-.29.57-.36.76-.36h.55c.18 0 .42-.03.65.5.24.57.81 1.97.88 2.11.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.13.57.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.71-.83.9-1.11.19-.29.38-.24.63-.14.26.1 1.62.76 1.9.9.27.14.46.21.52.33.07.12.07.69-.17 1.36z"/></svg>
+          <span class="en-only">Send on WhatsApp</span>
+          <span class="ar-only">إرسال على واتساب</span>
+        </button>
+
+        <p class="status-msg" id="statusMsg">
+          <span class="en-only">Opening WhatsApp…</span>
+          <span class="ar-only">جارٍ فتح واتساب…</span>
+        </p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="social-row">
+    <a href="https://www.facebook.com/profile.php?id=61590676328426" target="_blank" rel="noopener" aria-label="Facebook">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z"/></svg>
+    </a>
+    <a href="https://instagram.com/rc_bridge6" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07c-1.27.06-2.15.27-2.91.57a5.9 5.9 0 0 0-2.13 1.39A5.9 5.9 0 0 0 .62 4.16c-.3.76-.51 1.64-.57 2.91C-.01 8.35 0 8.76 0 12s.01 3.65.07 4.93c.06 1.27.27 2.15.57 2.91.31.79.72 1.46 1.39 2.13a5.9 5.9 0 0 0 2.13 1.39c.76.3 1.64.51 2.91.57C8.35 24 8.76 24 12 24s3.65-.01 4.93-.07c1.27-.06 2.15-.27 2.91-.57a5.9 5.9 0 0 0 2.13-1.39 5.9 5.9 0 0 0 1.39-2.13c.3-.76.51-1.64.57-2.91.06-1.27.07-1.69.07-4.93s-.01-3.65-.07-4.93c-.06-1.27-.27-2.15-.57-2.91a5.9 5.9 0 0 0-1.39-2.13A5.9 5.9 0 0 0 19.84.64c-.76-.3-1.64-.51-2.91-.57C15.65.01 15.24 0 12 0Zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84Zm0 10.16A4 4 0 1 1 16 12a4 4 0 0 1-4 4Zm6.41-10.4a1.44 1.44 0 1 1-1.44-1.44 1.44 1.44 0 0 1 1.44 1.44Z"/></svg>
+    </a>
+  </div>
+  <span class="en-only">RC Bridge · Dubai → Cairo · Shopping &amp; delivery, made simple.</span>
+  <span class="ar-only">آر سي بريدج · دبي → القاهرة · شراء وتوصيل بكل بساطة.</span>
+</footer>
+
+<script>
+(function(){
+  const body = document.body;
+  const btnEn = document.getElementById("btnEn");
+  const btnAr = document.getElementById("btnAr");
+
+  function setLang(lang){
+    if(lang === "ar"){
+      body.classList.add("rtl");
+      body.setAttribute("dir","rtl");
+      btnAr.classList.add("active");
+      btnEn.classList.remove("active");
+    } else {
+      body.classList.remove("rtl");
+      body.setAttribute("dir","ltr");
+      btnEn.classList.add("active");
+      btnAr.classList.remove("active");
+    }
+  }
+
+  btnEn.addEventListener("click", () => setLang("en"));
+  btnAr.addEventListener("click", () => setLang("ar"));
+
+  // Order form
+  const orderForm = document.getElementById("orderForm");
+  const whatsappNumber = "201040968417";
+  const statusMsg = document.getElementById("statusMsg");
+  const submitButton = document.getElementById("submitButton");
+
+  function showError(fieldId, show){
+    const field = document.getElementById(fieldId);
+    if(show){ field.classList.add("invalid"); }
+    else { field.classList.remove("invalid"); }
+  }
+
+  function validate(){
+    let valid = true;
+
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const product = document.getElementById("product").value.trim();
+
+    if(name.length < 2){
+      showError("field-name", true);
+      valid = false;
+    } else { showError("field-name", false); }
+
+    const phoneDigits = phone.replace(/[^0-9]/g, "");
+    if(phoneDigits.length < 8){
+      showError("field-phone", true);
+      valid = false;
+    } else { showError("field-phone", false); }
+
+    if(product.length < 4){
+      showError("field-product", true);
+      valid = false;
+    } else { showError("field-product", false); }
+
+    return valid;
+  }
+
+  orderForm.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    if(!validate()){
+      return;
+    }
+
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const product = document.getElementById("product").value.trim();
+    const details = document.getElementById("details").value.trim();
+
+    const message =
+      "New RC-BRIDGE Order" + "\n\n" +
+      "Name: " + name + "\n" +
+      "Phone: " + phone + "\n" +
+      "Product Link: " + product + "\n" +
+      "Details: " + (details || "-");
+
+    const whatsappUrl = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message);
+
+    submitButton.disabled = true;
+    statusMsg.classList.add("show");
+
+    window.open(whatsappUrl, "_blank");
+
+    setTimeout(function(){
+      orderForm.reset();
+      submitButton.disabled = false;
+      statusMsg.classList.remove("show");
+    }, 1200);
+  });
+})();
+</script>
+
+</body>
+</html>
